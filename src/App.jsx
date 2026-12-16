@@ -1,9 +1,10 @@
-import { useEffect } from 'react'
+import {useEffect} from 'react'
 import Lenis from 'lenis'
-import { gsap, ScrollTrigger } from './lib/gsap'
-import { setLenis } from './lib/scroll'
+import {gsap, ScrollTrigger} from './lib/gsap'
+import {setLenis} from './lib/scroll'
 import Header from './components/Header'
 import Placeholder from './components/Placeholder'
+import Cursor from './components/Cursor'
 
 const App = () => {
     // Smooth scrolling (Lenis) driven by GSAP's ticker so ScrollTrigger stays in sync
@@ -34,7 +35,8 @@ const App = () => {
 
     return (
         <>
-            <Header />
+            <Cursor/>
+            <Header/>
 
             <main>
                 <Placeholder id="home" title="Home">

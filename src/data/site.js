@@ -1,4 +1,4 @@
-// All the words and images on the page live here. Edit this file, not the components.
+
 
 export const site = {
     nav: [

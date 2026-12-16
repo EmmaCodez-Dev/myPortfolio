@@ -1,5 +1,4 @@
-// Temporary sections so the Projects / Contact links have somewhere to go.
-// Replace each one with a real section when you're ready.
+// Temporary sections,i will come back to this, js for the project and contact section to link to it
 const Placeholder = ({ id, title, children }) => {
     return (
         <section

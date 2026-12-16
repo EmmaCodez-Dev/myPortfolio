@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-// Returns the id of the section currently crossing the middle of the screen.
+// Returns the id
 const useScrollSpy = (ids) => {
     const [active, setActive] = useState(ids[0])
     const key = ids.join('|')
@@ -20,7 +20,7 @@ const useScrollSpy = (ids) => {
 
         els.forEach((el) => observer.observe(el))
         return () => observer.disconnect()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+
     }, [key])
 
     return active

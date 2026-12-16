@@ -7,13 +7,20 @@ import useScrollSpy from '../hooks/useScrollSpy'
 import useTheme from '../hooks/useTheme'
 
 const IDS = site.nav.map((item) => item.id)
-const INTRO_MS = 2600 // how long the compact header shows on first load
-const GRACE_MS = 900 // ignore scroll right after the header opens
-const BAR_H = 52 // header bar height (the theme island is the same height)
-const NAV_ROW_H = 44 // extra row for the links on phones
-const GAP = 8 // space between the header and the theme island
-const SIDE_ROOM = (BAR_H + GAP + 8) * 2 // room kept free on both sides for the island
-const MOBILE_BP = 768 // under this width (phones) the header does not open by itself on load
+// how long the compact header shows on first load
+const INTRO_MS = 2600
+// ignore scroll right after the header opens
+const GRACE_MS = 900
+// header bar height (the theme island is the same height)
+const BAR_H = 52
+// extra row for the links on phones
+const NAV_ROW_H = 44
+// space between the header and the theme island
+const GAP = 8
+// room kept free on both sides for the island
+const SIDE_ROOM = (BAR_H + GAP + 8) * 2
+// under this width (phones) the header does not open by itself on load
+const MOBILE_BP = 768
 const EASE = [0.22, 1, 0.36, 1]
 
 const useViewportWidth = () => {
@@ -31,9 +38,7 @@ const useViewportWidth = () => {
 }
 
 const Header = () => {
-  // Everyone starts as the compact pill (PORTFOLIO + menu button).
-  // Laptops/tablets open it after a moment; phones wait until you press the menu.
-  // On every screen size, scrolling folds an open header back into the pill.
+
   const [open, setOpen] = useState(false)
   const vw = useViewportWidth()
   const active = useScrollSpy(IDS)
@@ -51,7 +56,7 @@ const Header = () => {
   const graceUntil = useRef(0)
   const lastY = useRef(0)
 
-  // Open after a moment on first load, fold up when the page scrolls
+  // the header closes the moment you scroll
   useEffect(() => {
     lastY.current = window.scrollY
 
@@ -95,15 +100,16 @@ const Header = () => {
   }
 
   const isMobile = vw < MOBILE_BP
-  // Leave room at the sides so the theme island always fits next to the header
+  // the theme button on the header on mobile
   const compactW = isMobile ? Math.min(250, vw - SIDE_ROOM) : 270
   const fullW = isMobile ? vw * 0.92 : Math.min(vw - SIDE_ROOM, vw >= 1536 ? 880 : 800)
   const fullH = isMobile ? BAR_H + NAV_ROW_H + 4 : BAR_H
-  const hideButton = open && !isMobile // on desktop the links replace the button
-  const showPercent = compactW >= 224 // tiny phones: no room for the number
+  // on desktop
+  const hideButton = open && !isMobile
+  const showPercent = compactW >= 224
 
-  // Theme island: sits just right of the header. On laptops it slides out as the header
-  // widens. On phones it vanishes while the menu is open (the header covers the width).
+  // Theme island: displays On lg, but hidden on mobile
+
   const islandHidden = isMobile && open
   const edgeW = isMobile ? compactW : open ? fullW : compactW
   const islandX = edgeW / 2 + GAP
@@ -111,7 +117,7 @@ const Header = () => {
 
   return (
       <div className="pointer-events-none fixed inset-x-0 top-[max(1rem,env(safe-area-inset-top))] z-50 flex justify-center">
-        {/* Main Header: the rounded pill */}
+        {/* Main Header */}
         <motion.header
             initial={{ width: compactW, height: BAR_H, opacity: 0, y: -20 }}
             animate={{
@@ -128,7 +134,7 @@ const Header = () => {
             }}
             className="shadow-island pointer-events-auto relative transform-gpu overflow-hidden rounded-[26px] bg-surface/75 backdrop-blur-xl"
         >
-          {/* Brand Section: never moves, so it can't flicker */}
+          {/* Brand Section */}
           <button
               type="button"
               onClick={() => scrollToId('home')}
@@ -138,7 +144,7 @@ const Header = () => {
             PORTFOLIO
           </button>
 
-          {/* Links Section: always mounted, only fades (no layout changes) */}
+          {/* Links Section:*/}
           <motion.nav
               aria-label="Main"
               aria-hidden={!open}
@@ -184,7 +190,7 @@ const Header = () => {
             </ul>
           </motion.nav>
 
-          {/* Menu Button Section: the two icons cross-fade in place */}
+          {/* Menu Button Section */}
           <motion.button
               type="button"
               onClick={toggle}
@@ -213,7 +219,7 @@ const Header = () => {
             </motion.span>
           </motion.button>
 
-          {/* Percentage Section: only in the compact pill, where there is room for it */}
+          {/* Percentage Section*/}
           {showPercent && (
               <motion.span
                   aria-hidden
@@ -226,7 +232,7 @@ const Header = () => {
               </motion.span>
           )}
 
-          {/* Progress Outline Section: the rounded edge of the header fills clockwise as you scroll */}
+          {/* Progress Section */}
           <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full">
             <rect
                 x="0"
@@ -254,7 +260,7 @@ const Header = () => {
           </svg>
         </motion.header>
 
-        {/* Theme Island Section: the small cut-out beside the header */}
+        {/* Theme Island Section */}
         <motion.div
             initial={{ x: islandX, y: -20, opacity: 0 }}
             animate={{
