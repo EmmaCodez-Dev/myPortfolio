@@ -1,83 +1,75 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400..600&display=swap");
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400..600&display=swap');
+@import 'tailwindcss';
 
 /* ---------- Theme colours ----------
    Dark is the default. Light is used only after the visitor picks it (saved in localStorage).
    "ink" = page background, "paper" = main text, "edge" = faint overlay (white in dark, black in light). */
 :root {
-  --ink: #0f1218;
-  --surface: #161a23;
-  --line: #262c38;
-  --paper: #e9e7e2;
-  --mute: #8b93a3;
-  --accent: #9db8ff;
-  --edge: #ffffff;
-  --shadow-island: 0 10px 40px -12px rgb(0 0 0 / 0.6);
-  --shadow-card: 0 30px 60px -20px rgb(0 0 0 / 0.7);
-  color-scheme: dark;
+    --ink: #0f1218;
+    --surface: #161a23;
+    --line: #262c38;
+    --paper: #e9e7e2;
+    --mute: #8b93a3;
+    --accent: #9db8ff;
+    --edge: #ffffff;
+    --shadow-island: 0 10px 40px -12px rgb(0 0 0 / 0.6);
+    --shadow-card: 0 30px 60px -20px rgb(0 0 0 / 0.7);
+    color-scheme: dark;
 }
 
-:root[data-theme="light"] {
-  --ink: #f4f2ed;
-  --surface: #ffffff;
-  --line: #ddd9d1;
-  --paper: #181c26;
-  --mute: #626a7a;
-  --accent: #345cd6;
-  --edge: #000000;
-  --shadow-island: 0 10px 40px -12px rgb(40 50 80 / 0.18);
-  --shadow-card: 0 30px 60px -20px rgb(40 50 80 / 0.28);
-  color-scheme: light;
+:root[data-theme='light'] {
+    --ink: #f4f2ed;
+    --surface: #ffffff;
+    --line: #ddd9d1;
+    --paper: #181c26;
+    --mute: #626a7a;
+    --accent: #345cd6;
+    --edge: #000000;
+    --shadow-island: 0 10px 40px -12px rgb(40 50 80 / 0.18);
+    --shadow-card: 0 30px 60px -20px rgb(40 50 80 / 0.28);
+    color-scheme: light;
 }
 
 /* ---------- Tailwind tokens: gives classes like bg-ink, text-paper, border-line, font-display ---------- */
 @theme inline {
-  --color-ink: var(--ink);
-  --color-surface: var(--surface);
-  --color-line: var(--line);
-  --color-paper: var(--paper);
-  --color-mute: var(--mute);
-  --color-accent: var(--accent);
-  --color-edge: var(--edge);
+    --color-ink: var(--ink);
+    --color-surface: var(--surface);
+    --color-line: var(--line);
+    --color-paper: var(--paper);
+    --color-mute: var(--mute);
+    --color-accent: var(--accent);
+    --color-edge: var(--edge);
 
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
-
-  --animate-progress-slide: progress-slide 2.4s ease-in-out infinite alternate;
-
-  @keyframes progress-slide {
-    to {
-      transform: translateX(164%);
-    }
-  }
+    --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
-  html {
-    background: var(--ink);
-  }
-  body {
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-  }
-  ::selection {
-    background: color-mix(in srgb, var(--accent) 28%, transparent);
-  }
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 6px;
-  }
+    html {
+        background: var(--ink);
+    }
+    body {
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+    ::selection {
+        background: color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 6px;
+    }
 }
 
 /* Shadows that change with the theme: use as class="shadow-island" / "shadow-card" */
 @utility shadow-island {
-  box-shadow: var(--shadow-island);
+    box-shadow: var(--shadow-island);
 }
 @utility shadow-card {
-  box-shadow: var(--shadow-card);
+    box-shadow: var(--shadow-card);
 }
 
 /* Smooth colour change while switching theme (class is added for half a second only) */
@@ -85,48 +77,51 @@ html.theme-anim,
 html.theme-anim *,
 html.theme-anim *::before,
 html.theme-anim *::after {
-  transition:
-    background-color 0.45s ease,
-    border-color 0.45s ease,
-    color 0.45s ease,
-    fill 0.45s ease,
-    stroke 0.45s ease !important;
+    transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease,
+    fill 0.45s ease, stroke 0.45s ease !important;
 }
 
 /* Custom cursor: switched on only for devices with a real mouse (see Cursor.jsx) */
 html.has-custom-cursor,
 html.has-custom-cursor * {
-  cursor: none !important;
+    cursor: none !important;
 }
 
-/* Phones: hide the page scrollbar (the header outline already shows scroll progress) */
-@media (max-width: 767px) {
-  html {
+/* Mobile-first: the page scrollbar is hidden by default (the header outline already shows scroll progress),
+   then brought back from tablet (md = 768px) and up */
+html {
     scrollbar-width: none;
-  }
-  html::-webkit-scrollbar {
+}
+html::-webkit-scrollbar {
     display: none;
-  }
+}
+@media (min-width: 768px) {
+    html {
+        scrollbar-width: auto;
+    }
+    html::-webkit-scrollbar {
+        display: block;
+    }
 }
 
 /* Typing cursor */
 .caret {
-  display: inline-block;
-  width: 2px;
-  height: 0.95em;
-  margin-left: 4px;
-  background: currentColor;
-  vertical-align: -0.12em;
-  animation: blink 1s steps(1) infinite;
+    display: inline-block;
+    width: 2px;
+    height: 0.95em;
+    margin-left: 4px;
+    background: currentColor;
+    vertical-align: -0.12em;
+    animation: blink 1s steps(1) infinite;
 }
 @keyframes blink {
-  50% {
-    opacity: 0;
-  }
+    50% {
+        opacity: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .caret {
-    animation: none;
-  }
+    .caret {
+        animation: none;
+    }
 }
