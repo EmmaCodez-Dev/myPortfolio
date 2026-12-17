@@ -1,8 +1,9 @@
-import {useEffect} from 'react'
+import { useEffect } from 'react'
 import Lenis from 'lenis'
-import {gsap, ScrollTrigger} from './lib/gsap'
-import {setLenis} from './lib/scroll'
+import { gsap, ScrollTrigger } from './lib/gsap'
+import { setLenis } from './lib/scroll'
 import Header from './components/Header'
+import Hero from './components/Hero'
 import Placeholder from './components/Placeholder'
 import Cursor from './components/Cursor'
 
@@ -35,13 +36,11 @@ const App = () => {
 
     return (
         <>
-            <Cursor/>
-            <Header/>
+            <Cursor />
+            <Header />
 
             <main>
-                <Placeholder id="home" title="Home">
-                    The hero goes here.
-                </Placeholder>
+                <Hero />
                 <Placeholder id="about" title="About">
                     The about section goes here.
                 </Placeholder>

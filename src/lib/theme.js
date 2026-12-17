@@ -1,5 +1,11 @@
-// Theme helpers. Dark is the default; light is used only if the visitor picked it.
+
 export const THEME_KEY = 'theme'
+
+
+export const getSystemTheme = () => {
+    if (typeof window === 'undefined' || !window.matchMedia) return 'dark'
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+}
 
 export const readStoredTheme = () => {
     try {
@@ -14,7 +20,7 @@ export const saveTheme = (theme) => {
     try {
         localStorage.setItem(THEME_KEY, theme)
     } catch {
-        // storage blocked: the choice still works for this visit
+        // storage blocked
     }
 }
 

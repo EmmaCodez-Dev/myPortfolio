@@ -1,9 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400..600&display=swap');
 @import 'tailwindcss';
 
-/* ---------- Theme colours ----------
-   Dark is the default. Light is used only after the visitor picks it (saved in localStorage).
-   "ink" = page background, "paper" = main text, "edge" = faint overlay (white in dark, black in light). */
+
 :root {
     --ink: #0f1218;
     --surface: #161a23;
@@ -30,7 +28,7 @@
     color-scheme: light;
 }
 
-/* ---------- Tailwind tokens: gives classes like bg-ink, text-paper, border-line, font-display ---------- */
+
 @theme inline {
     --color-ink: var(--ink);
     --color-surface: var(--surface);
@@ -64,7 +62,7 @@
     }
 }
 
-/* Shadows that change with the theme: use as class="shadow-island" / "shadow-card" */
+
 @utility shadow-island {
     box-shadow: var(--shadow-island);
 }
@@ -72,7 +70,6 @@
     box-shadow: var(--shadow-card);
 }
 
-/* Smooth colour change while switching theme (class is added for half a second only) */
 html.theme-anim,
 html.theme-anim *,
 html.theme-anim *::before,
@@ -81,14 +78,12 @@ html.theme-anim *::after {
     fill 0.45s ease, stroke 0.45s ease !important;
 }
 
-/* Custom cursor: switched on only for devices with a real mouse (see Cursor.jsx) */
+
 html.has-custom-cursor,
 html.has-custom-cursor * {
     cursor: none !important;
 }
 
-/* Mobile-first: the page scrollbar is hidden by default (the header outline already shows scroll progress),
-   then brought back from tablet (md = 768px) and up */
 html {
     scrollbar-width: none;
 }
