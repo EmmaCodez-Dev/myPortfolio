@@ -1,9 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { animate, motion, useReducedMotion } from 'framer-motion'
-import { ChevronDown, Download } from 'lucide-react'
-import { gsap } from '../lib/gsap'
-import { scrollToId } from '../lib/scroll'
-import { site } from '../data/site'
+import {useEffect, useLayoutEffect, useRef, useState} from 'react'
+import {animate, motion, useReducedMotion} from 'framer-motion'
+import {ChevronDown, Download} from 'lucide-react'
+import {gsap} from '../lib/gsap'
+import {scrollToId} from '../lib/scroll'
+import {site} from '../data/site'
 import useTypewriter from '../hooks/useTypewriter'
 import CardStack from './CardStack'
 import Lightbox from './Lightbox'
@@ -56,7 +56,7 @@ const ScrollCue = () => {
                 viewBox="0 0 48 48"
                 className="absolute inset-0 h-full w-full -rotate-90 overflow-visible"
             >
-                <circle cx="24" cy="24" r="22.5" fill="none" className="stroke-line" strokeWidth="1.5" />
+                <circle cx="24" cy="24" r="22.5" fill="none" className="stroke-line" strokeWidth="1.5"/>
                 <circle
                     ref={ring}
                     cx="24"
@@ -66,13 +66,14 @@ const ScrollCue = () => {
                     pathLength="1"
                     className="stroke-accent"
                     strokeWidth="1.75"
-                    style={{ filter: 'drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 90%, transparent))' }}
+                    style={{filter: 'drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 90%, transparent))'}}
                 />
+
             </svg>
 
             {/* Chevron Section */}
             <motion.span
-                animate={{ y: [0, 0, 8, 0, 4, 0, 0] }}
+                animate={{y: [0, 0, 8, 0, 4, 0, 0]}}
                 transition={{
                     duration: 4,
                     repeat: Infinity,
@@ -81,7 +82,7 @@ const ScrollCue = () => {
                     ease: 'easeOut',
                 }}
             >
-                <ChevronDown size={22} />
+                <ChevronDown size={22}/>
             </motion.span>
         </button>
     )
@@ -103,10 +104,10 @@ const Hero = () => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
         const ctx = gsap.context(() => {
             gsap
-                .timeline({ defaults: { ease: 'power3.out' }, delay: 0.35 })
-                .from('[data-greet]', { opacity: 0, y: 16, duration: 0.7 })
-                .from('.hero-char', { yPercent: 115, duration: 1.1, ease: 'expo.out', stagger: 0.05 }, '-=0.35')
-                .from('[data-rest]', { opacity: 0, y: 20, duration: 0.8, stagger: 0.12 }, '-=0.7')
+                .timeline({defaults: {ease: 'power3.out'}, delay: 0.35})
+                .from('[data-greet]', {opacity: 0, y: 16, duration: 0.7})
+                .from('.hero-char', {yPercent: 115, duration: 1.1, ease: 'expo.out', stagger: 0.05}, '-=0.35')
+                .from('[data-rest]', {opacity: 0, y: 20, duration: 0.8, stagger: 0.12}, '-=0.7')
         }, root)
         return () => ctx.revert()
     }, [])
@@ -123,7 +124,7 @@ const Hero = () => {
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_32%_at_50%_26%,color-mix(in_srgb,var(--accent)_9%,transparent),transparent)] lg:bg-[radial-gradient(55%_50%_at_75%_48%,color-mix(in_srgb,var(--accent)_9%,transparent),transparent)]"
             />
 
-            <div className="relative mx-auto grid w-full max-w-6xl items-center gap-4 px-5 pb-24 pt-24 sm:px-6 sm:pt-28 lg:grid-cols-2 lg:gap-6 lg:pb-28 lg:pt-32 2xl:max-w-7xl">
+            <div className="relative mx-auto grid w-full max-w-6xl items-center gap-4 px-5 pt-24 pb-24 sm:px-6 sm:pt-28 lg:grid-cols-2 lg:gap-6 lg:pt-32 lg:pb-28 2xl:max-w-7xl">
                 {/* Left Section */}
                 <div className="text-center lg:text-left">
                     <p data-greet className="text-base text-mute sm:text-lg">
@@ -132,7 +133,7 @@ const Hero = () => {
 
                     <h1
                         aria-label={site.firstName}
-                        className="mt-1 font-display text-5xl font-extrabold leading-[0.95] tracking-tight min-[400px]:text-6xl sm:text-7xl xl:text-8xl"
+                        className="mt-1 font-display text-5xl leading-[0.95] font-extrabold tracking-tight min-[400px]:text-6xl sm:text-7xl xl:text-8xl"
                     >
                         {site.firstName.split('').map((ch, i) => (
                             <span
@@ -153,7 +154,7 @@ const Hero = () => {
                     >
             <span aria-hidden>
               {role}
-                <span className="caret" />
+                <span className="caret"/>
             </span>
                     </p>
 
@@ -171,7 +172,7 @@ const Hero = () => {
                             download
                             className="inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-3 font-semibold text-ink transition-transform duration-300 hover:-translate-y-0.5 sm:px-7 sm:py-3.5"
                         >
-                            <Download size={18} />
+                            <Download size={18}/>
                             Download CV
                         </a>
                     </div>
@@ -187,8 +188,8 @@ const Hero = () => {
             </div>
 
             {/* Scroll Cue Section */}
-            <div className="absolute inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] flex justify-center [@media(max-height:700px)_and_(max-width:1023px)]:hidden">
-                <ScrollCue />
+            <div className="absolute inset-x-0 inset-y-140 bottom-[max(1.5rem,env(safe-area-inset-bottom))] flex justify-center [@media(max-height:700px)_and_(max-width:1023px)]:hidden">
+                <ScrollCue/>
             </div>
 
             {/* Photo Viewer */}

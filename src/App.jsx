@@ -4,6 +4,7 @@ import { gsap, ScrollTrigger } from './lib/gsap'
 import { setLenis } from './lib/scroll'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import About from './components/About'
 import Placeholder from './components/Placeholder'
 import Cursor from './components/Cursor'
 
@@ -41,9 +42,7 @@ const App = () => {
 
             <main>
                 <Hero />
-                <Placeholder id="about" title="About">
-                    The about section goes here.
-                </Placeholder>
+                <About />
                 <Placeholder id="stack" title="Stack">
                     The stack section goes here.
                 </Placeholder>
