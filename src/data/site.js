@@ -1,4 +1,3 @@
-
 export const site = {
     brand: 'EMMACODEZ',
     firstName: 'Emmanuel',
@@ -38,6 +37,27 @@ export const site = {
         'I care about the details people notice without being able to name: tidy spacing, motion that has a reason, and screens that behave as well on a budget phone as on a large monitor.',
     ],
 
+    stack: [
+        {
+            icon: 'code',
+            title: 'Software Development',
+            blurb: 'Clean logic and solid foundations, from small scripts to full applications.',
+            tools: ['Dart', 'Python', 'Java', 'JavaScript'],
+        },
+        {
+            icon: 'layout',
+            title: 'Frontend Dev',
+            blurb: 'Fast, polished interfaces that look sharp and behave on every screen.',
+            tools: ['Tailwind CSS', 'HTML', 'React', 'JavaScript'],
+        },
+        {
+            icon: 'phone',
+            title: 'Mobile App',
+            blurb: 'One codebase, two platforms: smooth apps for both Android and iOS.',
+            tools: ['Flutter', 'Cross-platform'],
+        },
+    ],
+
     nav: [
         { id: 'home', label: 'Home' },
         { id: 'about', label: 'About' },
@@ -46,3 +66,4 @@ export const site = {
         { id: 'contact', label: 'Contact' },
     ],
 }
+

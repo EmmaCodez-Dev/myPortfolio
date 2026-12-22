@@ -5,11 +5,12 @@ import { setLenis } from './lib/scroll'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import About from './components/About'
+import Stack from './components/Stack'
 import Placeholder from './components/Placeholder'
 import Cursor from './components/Cursor'
 
 const App = () => {
-    // Smooth scrolling (Lenis) driven by GSAP's ticker so ScrollTrigger stays in sync
+    // Smooth scrolling
     useEffect(() => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
@@ -25,7 +26,7 @@ const App = () => {
         gsap.ticker.add(tick)
         gsap.ticker.lagSmoothing(0)
 
-        // Re-measure once web fonts have loaded and shifted the layout
+        // once web fonts have loaded and shifted the layout
         document.fonts?.ready.then(() => ScrollTrigger.refresh())
 
         return () => {
@@ -43,9 +44,7 @@ const App = () => {
             <main>
                 <Hero />
                 <About />
-                <Placeholder id="stack" title="Stack">
-                    The stack section goes here.
-                </Placeholder>
+                <Stack />
                 <Placeholder id="projects" title="Projects">
                     Selected work will go here.
                 </Placeholder>
