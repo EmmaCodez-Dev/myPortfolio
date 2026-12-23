@@ -1,6 +1,6 @@
 import {useEffect, useLayoutEffect, useRef, useState} from 'react'
-import {animate, motion, useReducedMotion} from 'framer-motion'
-import {ChevronDown, Download} from 'lucide-react'
+import {animate, useReducedMotion} from 'framer-motion'
+import {Download} from 'lucide-react'
 import {gsap} from '../lib/gsap'
 import {scrollToId} from '../lib/scroll'
 import {site} from '../data/site'
@@ -9,28 +9,88 @@ import CardStack from './CardStack'
 import Lightbox from './Lightbox'
 
 
-const RING_SECONDS = 8
+const RING_SECONDS = 4.6
 const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
+const easeOut = (x) => 1 - Math.pow(1 - x, 3)
+const easeInBack = (x) => 2.9 * x * x * x - 1.9 * x * x
+const lerp = (a, b, x) => a + (b - a) * x
+const clamp01 = (x) => Math.min(1, Math.max(0, x))
+
+// Change only these two numbers to resize the whole cue (in px)
+const RING_W = 35
+const RING_H = 60
+const EDGE = 1.25
+const RING_R = RING_W / 2 - EDGE // full radius, so the ends are always fully round
+const CX = RING_W / 2
+const BOTTOM = RING_H - EDGE
+const RING_PATH = `M${CX} ${BOTTOM} A${RING_R} ${RING_R} 0 0 1 ${EDGE} ${BOTTOM - RING_R} V${EDGE + RING_R} A${RING_R} ${RING_R} 0 0 1 ${CX} ${EDGE} A${RING_R} ${RING_R} 0 0 1 ${RING_W - EDGE} ${EDGE + RING_R} V${BOTTOM - RING_R} A${RING_R} ${RING_R} 0 0 1 ${CX} ${BOTTOM} Z`
 
 // Returns [start, end] of the visible part of the ring, as 0..1 around the circle
 const ringWindow = (t) => {
-    if (t < 0.4) return [0, 1] // full ring
-    if (t < 0.62) return [easeInOut((t - 0.4) / 0.22), 1] // erase: the start edge travels round to the end
-    if (t < 0.7) return [0, 0] // clear
-    if (t < 0.92) return [0, easeInOut((t - 0.7) / 0.22)] // draw: the end edge travels round from the start
+    if (t < 0.2) return [0, 1] // full ring
+    if (t < 0.44) return [easeInOut((t - 0.2) / 0.24), 1] // erase: the start edge travels round to the end
+    if (t < 0.48) return [0, 0] // clear
+    if (t < 0.72) return [0, easeInOut((t - 0.48) / 0.24)] // draw: the end edge travels round from the start
     return [0, 1]
+}
+
+const ARROW_LEN = 12.8
+const ARROW_NUDGE = 8
+const ARROW_TOP = RING_H / 2 + ARROW_NUDGE - ARROW_LEN / 2
+const ARROW_TIP = ARROW_TOP + ARROW_LEN
+const ARROW_WING = ARROW_LEN / 2
+const BOUNCE = 5
+const REST = {tail: ARROW_TOP, lead: ARROW_TIP, wing: 1}
+
+const arrowState = (t) => {
+    if (t < 0.08) return REST
+    if (t < 0.3) {
+        const p = (t - 0.08) / 0.22
+        return {
+            lead: lerp(ARROW_TIP, BOTTOM + ARROW_LEN + 4, easeInBack(clamp01(p / 0.85))),
+            tail: lerp(ARROW_TOP, BOTTOM + 4, easeInBack(clamp01((p - 0.15) / 0.85))),
+            wing: 1,
+        }
+    }
+    if (t < 0.72) return null
+    if (t < 0.84) {
+        const p = (t - 0.72) / 0.12
+        return {
+            lead: lerp(-4, ARROW_TIP, easeOut(clamp01(p / 0.8))),
+            tail: lerp(-4 - ARROW_LEN, ARROW_TOP, easeOut(clamp01((p - 0.2) / 0.8))),
+            wing: 0,
+        }
+    }
+    if (t < 0.88) return {tail: ARROW_TOP, lead: ARROW_TIP, wing: easeOut((t - 0.84) / 0.04)}
+    if (t < 0.96) {
+        const lift = BOUNCE * Math.sin((Math.PI * (t - 0.88)) / 0.08)
+        return {tail: ARROW_TOP + lift * 0.4, lead: ARROW_TIP + lift, wing: 1}
+    }
+    return REST
+}
+
+const arrowPath = (state) => {
+    if (!state) return ''
+    const {tail, lead, wing} = state
+    const w = ARROW_WING * wing
+    let d = `M${CX} ${tail.toFixed(2)} V${lead.toFixed(2)}`
+    if (wing > 0.01) d += ` M${CX - w} ${(lead - w).toFixed(2)} L${CX} ${lead.toFixed(2)} L${CX + w} ${(lead - w).toFixed(2)}`
+    return d
 }
 
 const ScrollCue = () => {
     const ring = useRef(null)
+    const arrow = useRef(null)
     const reduce = useReducedMotion()
 
     useEffect(() => {
-        const el = ring.current
+        const ringEl = ring.current
+        const arrowEl = arrow.current
         const apply = (val) => {
             const [from, to] = ringWindow(val)
-            el.style.strokeDasharray = `${Math.max(to - from, 0)} 2`
-            el.style.strokeDashoffset = String(-from)
+            ringEl.style.strokeDasharray = `${Math.max(to - from, 0)} 2`
+            ringEl.style.strokeDashoffset = String(-from)
+            arrowEl.setAttribute('d', arrowPath(arrowState(val)))
         }
         apply(0)
         if (reduce) return
@@ -46,44 +106,43 @@ const ScrollCue = () => {
     return (
         <button
             type="button"
+            style={{ width: RING_W, height: RING_H }}
             aria-label="Scroll to About section"
             onClick={() => scrollToId('about')}
-            className="relative grid h-11 w-11 place-items-center rounded-full bg-surface/40 text-paper backdrop-blur transition-colors hover:text-accent sm:h-12 sm:w-12"
+            className="relative grid  place-items-center rounded-full bg-surface/40 text-paper backdrop-blur transition-colors hover:text-accent"
         >
-            {/* Ring Section */}
-            <svg
-                aria-hidden
-                viewBox="0 0 48 48"
-                className="absolute inset-0 h-full w-full -rotate-90 overflow-visible"
-            >
-                <circle cx="24" cy="24" r="22.5" fill="none" className="stroke-line" strokeWidth="1.5"/>
-                <circle
+            <svg aria-hidden viewBox={`0 0 ${RING_W} ${RING_H}`} className="absolute inset-0 h-full w-full overflow-visible">
+                <defs>
+                    <clipPath id="scroll-cue-clip">
+                        <path d={RING_PATH} />
+                    </clipPath>
+                </defs>
+
+                {/* Ring Section */}
+                <path d={RING_PATH} fill="none" className="stroke-line" strokeWidth="1.5" />
+
+                {/* Chevron Section */}
+                <g clipPath="url(#scroll-cue-clip)">
+                    <path
+                        ref={arrow}
+                        fill="none"
+                        className="stroke-accent"
+                        strokeWidth="1.85"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    />
+                </g>
+
+                <path
                     ref={ring}
-                    cx="24"
-                    cy="24"
-                    r="22.5"
+                    d={RING_PATH}
                     fill="none"
                     pathLength="1"
                     className="stroke-accent"
                     strokeWidth="1.75"
-                    style={{filter: 'drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 90%, transparent))'}}
+                    style={{ filter: 'drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 90%, transparent))' }}
                 />
-
             </svg>
-
-            {/* Chevron Section */}
-            <motion.span
-                animate={{y: [0, 0, 8, 0, 4, 0, 0]}}
-                transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    delay: 3,
-                    times: [0, 0.3, 0.4, 0.5, 0.58, 0.66, 1],
-                    ease: 'easeOut',
-                }}
-            >
-                <ChevronDown size={22}/>
-            </motion.span>
         </button>
     )
 }
@@ -188,7 +247,7 @@ const Hero = () => {
             </div>
 
             {/* Scroll Cue Section */}
-            <div className="absolute inset-x-0 inset-y-140 bottom-[max(1.5rem,env(safe-area-inset-bottom))] flex justify-center [@media(max-height:700px)_and_(max-width:1023px)]:hidden">
+            <div className="absolute inset-x-0 inset-y-130 bottom-[max(1.5rem,env(safe-area-inset-bottom))] flex justify-center [@media(max-height:700px)_and_(max-width:1023px)]:hidden">
                 <ScrollCue/>
             </div>
 

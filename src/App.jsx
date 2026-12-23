@@ -9,6 +9,7 @@ import About from './components/About'
 import Stack from './components/Stack'
 import Placeholder from './components/Placeholder'
 import Cursor from './components/Cursor'
+import BackToTop from "./components/BackToTop.jsx";
 
 const App = () => {
     // Smooth scrolling
@@ -41,6 +42,7 @@ const App = () => {
         <>
             <Cursor />
             <Header />
+            <BackToTop/>
 
             <main>
                 <Hero />
