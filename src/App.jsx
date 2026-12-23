@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import Lenis from 'lenis'
 import { gsap, ScrollTrigger } from './lib/gsap'
 import { setLenis } from './lib/scroll'
+import { site } from './data/site'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -49,9 +50,14 @@ const App = () => {
                     Selected work will go here.
                 </Placeholder>
                 <Placeholder id="contact" title="Contact">
-                    Contact details will go here.
+                    Write to me at {site.email}.
                 </Placeholder>
             </main>
+
+            {/* Footer Section */}
+            <footer className="border-t border-line px-5 py-8 text-center text-sm text-mute">
+                © {new Date().getFullYear()} {site.brand}. Built by {site.firstName}.
+            </footer>
         </>
     )
 }
