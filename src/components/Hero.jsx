@@ -16,21 +16,20 @@ const easeInBack = (x) => 2.9 * x * x * x - 1.9 * x * x
 const lerp = (a, b, x) => a + (b - a) * x
 const clamp01 = (x) => Math.min(1, Math.max(0, x))
 
-// Change only these two numbers to resize the whole cue (in px)
 const RING_W = 35
 const RING_H = 60
 const EDGE = 1.25
-const RING_R = RING_W / 2 - EDGE // full radius, so the ends are always fully round
+const RING_R = RING_W / 2 - EDGE
 const CX = RING_W / 2
 const BOTTOM = RING_H - EDGE
 const RING_PATH = `M${CX} ${BOTTOM} A${RING_R} ${RING_R} 0 0 1 ${EDGE} ${BOTTOM - RING_R} V${EDGE + RING_R} A${RING_R} ${RING_R} 0 0 1 ${CX} ${EDGE} A${RING_R} ${RING_R} 0 0 1 ${RING_W - EDGE} ${EDGE + RING_R} V${BOTTOM - RING_R} A${RING_R} ${RING_R} 0 0 1 ${CX} ${BOTTOM} Z`
 
 // Returns [start, end] of the visible part of the ring, as 0..1 around the circle
 const ringWindow = (t) => {
-    if (t < 0.2) return [0, 1] // full ring
-    if (t < 0.44) return [easeInOut((t - 0.2) / 0.24), 1] // erase: the start edge travels round to the end
+    if (t < 0.2) return [0, 1]
+    if (t < 0.44) return [easeInOut((t - 0.2) / 0.24), 1]
     if (t < 0.48) return [0, 0] // clear
-    if (t < 0.72) return [0, easeInOut((t - 0.48) / 0.24)] // draw: the end edge travels round from the start
+    if (t < 0.72) return [0, easeInOut((t - 0.48) / 0.24)]
     return [0, 1]
 }
 
