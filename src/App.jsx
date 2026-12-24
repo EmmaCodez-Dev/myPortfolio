@@ -1,18 +1,20 @@
-import { useEffect } from 'react'
+import {useEffect, useState} from 'react'
 import Lenis from 'lenis'
-import { gsap, ScrollTrigger } from './lib/gsap'
-import { setLenis } from './lib/scroll'
-import { site } from './data/site'
+import {gsap, ScrollTrigger} from './lib/gsap'
+import {setLenis} from './lib/scroll'
+import {site} from './data/site'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import About from './components/About'
 import Stack from './components/Stack'
-import Placeholder from './components/Placeholder'
 import Cursor from './components/Cursor'
 import BackToTop from "./components/BackToTop.jsx";
 import Projects from "./components/Projects.jsx";
+import Contact from './components/Contact.jsx'
+import IntroLoader from "./components/IntroLoader.jsx";
 
 const App = () => {
+    const [loading, setLoading] = useState(true)
     // Smooth scrolling
     useEffect(() => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -38,21 +40,20 @@ const App = () => {
             setLenis(null)
         }
     }, [])
-
+    if (loading) return <IntroLoader onDone={() => setLoading(false)} />
     return (
         <>
-            <Cursor />
-            <Header />
+            <Cursor/>
+            <Header/>
             <BackToTop/>
 
             <main>
-                <Hero />
-                <About />
-                <Stack />
-               <Projects/>
-                <Placeholder id="contact" title="Contact">
-                    Write to me at {site.email}.
-                </Placeholder>
+                <Hero/>
+                <About/>
+                <Stack/>
+                <Projects/>
+                <Contact/>
+
             </main>
 
             {/* Footer Section */}

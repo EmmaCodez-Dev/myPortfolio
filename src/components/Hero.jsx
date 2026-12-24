@@ -1,6 +1,5 @@
 import {useEffect, useLayoutEffect, useRef, useState} from 'react'
 import {animate, useReducedMotion} from 'framer-motion'
-import {Download} from 'lucide-react'
 import {gsap} from '../lib/gsap'
 import {scrollToId} from '../lib/scroll'
 import {site} from '../data/site'
@@ -24,7 +23,7 @@ const CX = RING_W / 2
 const BOTTOM = RING_H - EDGE
 const RING_PATH = `M${CX} ${BOTTOM} A${RING_R} ${RING_R} 0 0 1 ${EDGE} ${BOTTOM - RING_R} V${EDGE + RING_R} A${RING_R} ${RING_R} 0 0 1 ${CX} ${EDGE} A${RING_R} ${RING_R} 0 0 1 ${RING_W - EDGE} ${EDGE + RING_R} V${BOTTOM - RING_R} A${RING_R} ${RING_R} 0 0 1 ${CX} ${BOTTOM} Z`
 
-// Returns [start, end] of the visible part of the ring, as 0..1 around the circle
+// Returns [start, end]
 const ringWindow = (t) => {
     if (t < 0.2) return [0, 1]
     if (t < 0.44) return [easeInOut((t - 0.2) / 0.24), 1]
@@ -149,34 +148,25 @@ const ScrollCue = () => {
 
 const Hero = () => {
     const root = useRef(null)
-    const [viewing, setViewing] = useState(null) //
-    const role = useTypewriter(site.roles, {
-        startDelay: 2000,
-        typeSpeed: 130,
-        deleteSpeed: 70,
-        hold: 3000,
-    })
+    const [viewing, setViewing] = useState(null)
+    const role = useTypewriter(site.roles, { startDelay: 2000, typeSpeed: 130, deleteSpeed: 70, hold: 3000 })
 
     // One entrance
     useLayoutEffect(() => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
         const ctx = gsap.context(() => {
             gsap
-                .timeline({defaults: {ease: 'power3.out'}, delay: 0.35})
-                .from('[data-greet]', {opacity: 0, y: 16, duration: 0.7})
-                .from('.hero-char', {yPercent: 115, duration: 1.1, ease: 'expo.out', stagger: 0.05}, '-=0.35')
-                .from('[data-rest]', {opacity: 0, y: 20, duration: 0.8, stagger: 0.12}, '-=0.7')
+                .timeline({ defaults: { ease: 'power3.out' }, delay: 0.35 })
+                .from('[data-greet]', { opacity: 0, y: 16, duration: 0.7 })
+                .from('.hero-char', { yPercent: 115, duration: 1.1, ease: 'expo.out', stagger: 0.05 }, '-=0.35')
+                .from('[data-rest]', { opacity: 0, y: 20, duration: 0.8, stagger: 0.12 }, '-=0.7')
         }, root)
         return () => ctx.revert()
     }, [])
 
     return (
-        <section
-            id="home"
-            ref={root}
-            className="relative flex min-h-[100svh] items-center overflow-x-clip"
-        >
-            {/* Glow Section:*/}
+        <section id="home" ref={root} className="relative flex min-h-[100svh] items-center overflow-x-clip">
+            {/* Glow */}
             <div
                 aria-hidden
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_32%_at_50%_26%,color-mix(in_srgb,var(--accent)_9%,transparent),transparent)] lg:bg-[radial-gradient(55%_50%_at_75%_48%,color-mix(in_srgb,var(--accent)_9%,transparent),transparent)]"
@@ -185,55 +175,35 @@ const Hero = () => {
             <div className="relative mx-auto grid w-full max-w-6xl items-center gap-4 px-5 pt-24 pb-24 sm:px-6 sm:pt-28 lg:grid-cols-2 lg:gap-6 lg:pt-32 lg:pb-28 2xl:max-w-7xl">
                 {/* Left Section */}
                 <div className="text-center lg:text-left">
-                    <p data-greet className="text-base text-mute sm:text-lg">
-                        Hi, I am
-                    </p>
+                    <p data-greet className="text-base text-mute sm:text-lg">Hi, I am</p>
 
                     <h1
                         aria-label={site.firstName}
                         className="mt-1 font-display text-5xl leading-[0.95] font-extrabold tracking-tight min-[400px]:text-6xl sm:text-7xl xl:text-8xl"
                     >
                         {site.firstName.split('').map((ch, i) => (
-                            <span
-                                key={i}
-                                aria-hidden
-                                className="inline-block overflow-hidden pb-[0.08em] align-bottom"
-                            >
-                <span className="hero-char inline-block">{ch}</span>
-              </span>
+                            <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                                <span className="hero-char inline-block">{ch}</span>
+                            </span>
                         ))}
                     </h1>
 
-                    {/* Typing  */}
+                    {/* Typing */}
                     <p
                         data-rest
                         className="mt-4 h-8 font-display text-xl font-medium text-accent min-[400px]:text-2xl sm:mt-5 sm:h-9 sm:text-3xl"
                         aria-label={site.roles.join(', ')}
                     >
-            <span aria-hidden>
-              {role}
-                <span className="caret"/>
-            </span>
+                        <span aria-hidden>
+                            {role}
+                            <span className="caret" />
+                        </span>
                     </p>
 
-                    <p
-                        data-rest
-                        className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-mute sm:text-base lg:mx-0"
-                    >
+                    {/* Description*/}
+                    <p data-rest className="mx-auto mt-5 hidden max-w-md text-base leading-relaxed text-mute md:block lg:mx-0">
                         {site.tagline}
                     </p>
-
-                    {/*My CV*/}
-                    <div data-rest className="mt-7 sm:mt-9">
-                        <a
-                            href={site.cvUrl}
-                            download
-                            className="inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-3 font-semibold text-ink transition-transform duration-300 hover:-translate-y-0.5 sm:px-7 sm:py-3.5"
-                        >
-                            <Download size={18}/>
-                            Download CV
-                        </a>
-                    </div>
                 </div>
 
                 {/* Right Section */}
@@ -245,20 +215,15 @@ const Hero = () => {
                 />
             </div>
 
-            {/* Scroll Cue Section */}
-            <div className="absolute inset-x-0 inset-y-130 bottom-[max(1.5rem,env(safe-area-inset-bottom))] flex justify-center [@media(max-height:700px)_and_(max-width:1023px)]:hidden">
-                <ScrollCue/>
+            {/* Scroll Cue */}
+            <div className="absolute inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] flex justify-center lg:top-130">
+                <ScrollCue />
             </div>
 
-            {/* Photo Viewer */}
-            <Lightbox
-                images={site.heroImages}
-                index={viewing}
-                onClose={() => setViewing(null)}
-                onChange={setViewing}
-            />
+            <Lightbox images={site.heroImages} index={viewing} onClose={() => setViewing(null)} onChange={setViewing} />
         </section>
     )
 }
+
 
 export default Hero
