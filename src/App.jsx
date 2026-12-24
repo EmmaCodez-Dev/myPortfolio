@@ -10,6 +10,7 @@ import Stack from './components/Stack'
 import Placeholder from './components/Placeholder'
 import Cursor from './components/Cursor'
 import BackToTop from "./components/BackToTop.jsx";
+import Projects from "./components/Projects.jsx";
 
 const App = () => {
     // Smooth scrolling
@@ -48,9 +49,7 @@ const App = () => {
                 <Hero />
                 <About />
                 <Stack />
-                <Placeholder id="projects" title="Projects">
-                    Selected work will go here.
-                </Placeholder>
+               <Projects/>
                 <Placeholder id="contact" title="Contact">
                     Write to me at {site.email}.
                 </Placeholder>
