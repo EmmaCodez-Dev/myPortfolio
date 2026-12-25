@@ -17,9 +17,9 @@ export const site = {
 
     heroImages: [
         { src: '/images/hero/storyset4.webp', alt: 'photo 1' },
-        { src: '/images/hero/storyset4.webp', alt: 'photo 2' },
-        { src: '/images/hero/storyset4.webp', alt: 'photo 3' },
-        { src: '/images/hero/storyset4.webp', alt: 'photo 4' },
+        { src: '/images/hero/storyset5.webp', alt: 'photo 2' },
+        { src: '/images/hero/storyset6.webp', alt: 'photo 3' },
+        { src: '/images/hero/storyset7.webp', alt: 'photo 4' },
     ],
 
     aboutImages: [

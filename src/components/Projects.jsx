@@ -311,6 +311,7 @@ const Carousel = ({items, total}) => {
 
 const Projects = () => {
     const projects = site.projects
+    const wide = useBreakpoint() >= 3
     if (!projects.length) return null
 
 
@@ -319,9 +320,8 @@ const Projects = () => {
         0,
     )
     const big = {project: projects[bigIndex], number: pad(bigIndex + 1)}
-    const rest = projects
-        .map((project, i) => ({project, number: pad(i + 1)}))
-        .filter((_, i) => i !== bigIndex)
+    const all = projects.map((project, i) => ({project, number: pad(i + 1)}))
+    const rest = all.filter((_, i) => i !== bigIndex)
 
     return (
         <section id="projects" className="relative border-t border-line py-16 sm:py-24 lg:py-32">
@@ -348,6 +348,8 @@ const Projects = () => {
                 <div className="mt-8 grid gap-5 sm:mt-12 sm:gap-6 lg:grid-cols-12">
                     {rest.length === 0 ? (
                         <FeaturedCard project={big.project} number={big.number}/>
+                    ) : !wide ? (
+                        <Carousel items={all} total={projects.length}/>
                     ) : (
                         <>
                             {/* Left Section */}
@@ -362,5 +364,6 @@ const Projects = () => {
         </section>
     )
 }
+
 
 export default Projects
