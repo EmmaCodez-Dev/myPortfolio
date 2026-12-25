@@ -86,6 +86,15 @@ export const site = {
             liveUrl: 'https://mojitotails.netlify.app',
             codeUrl: '',
         },
+        {
+            title: 'Mojito Cocktail',
+            blurb: 'A responsive cocktail website built around the classic mojito.',
+            tags: ['React', 'Tailwind CSS'],
+            image: '/images/projects/mojito-cocktail.webp',
+            alt: 'Screenshot of the Mojito Cocktail website',
+            liveUrl: 'https://mojitotails.netlify.app',
+            codeUrl: '',
+        },
     ],
 
     nav: [
