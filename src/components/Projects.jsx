@@ -31,6 +31,8 @@ const Preview = ({project, compact, fill, className = ''}) => {
             target="_blank"
             rel="noreferrer"
             data-cursor="Visit"
+            data-cursor-bg={project.cursorBg}
+            data-cursor-color={project.cursorColor}
             aria-label={`Open ${project.title} in a new tab`}
             className={`group overflow-hidden border border-line bg-ink ${
                 fill ? 'flex flex-col lg:flex-1' : 'block'

@@ -124,6 +124,8 @@ const CardStack = ({
                     tabIndex: 0,
                     'aria-label': 'Enlarge photo',
                     'data-cursor': 'View',
+                    'data-cursor-color': images[order[0]].cursorColor,
+                    // 'data-cursor-color': '#ffffff',
                     onClick: open,
                     onKeyDown: (ev) => {
                         if (ev.key === 'Enter' || ev.key === ' ') {
@@ -181,6 +183,7 @@ const CardStack = ({
                                 animate={{ opacity: shade }}
                                 transition={{ duration: 1.2, ease: EASE }}
                             />
+                            data-cursor
                         </motion.figure>
                     )
                 })}

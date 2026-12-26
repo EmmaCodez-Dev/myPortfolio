@@ -1,5 +1,9 @@
 import {useEffect, useRef} from 'react'
 
+// Colour of the word ("View" / "Visit") over photos. It does NOT follow dark / light mode,
+// because photos don't change with the theme. Override per photo with
+// data-cursor-color="#ffffff" on the element.
+const VIEW_TEXT = '#0f1218'
 
 const Cursor = () => {
     const dot = useRef(null)
@@ -61,6 +65,10 @@ const Cursor = () => {
             }
             ring.current.style.backgroundColor =
                 mode === 'view' ? 'color-mix(in srgb, var(--accent) 12%, transparent)' : 'transparent'
+
+            if (mode === 'view') {
+                label.current.style.color = target.dataset.cursorColor || VIEW_TEXT
+            }
         }
 
         const onDown = () => {
@@ -122,7 +130,7 @@ const Cursor = () => {
             <span
                 ref={label}
                 aria-hidden
-                className="pointer-events-none fixed top-0 left-0 z-[100] text-xs font-semibold text-paper opacity-0 transition-opacity duration-300"
+                className="pointer-events-none fixed top-0 left-0 z-[100] text-xs font-semibold opacity-0 transition-[opacity,color] duration-300"
             />
         </>
     )

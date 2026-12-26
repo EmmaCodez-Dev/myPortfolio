@@ -16,16 +16,16 @@ export const site = {
     cvUrl: '/Emmanuel-CV.pdf',
 
     heroImages: [
-        { src: '/images/hero/storyset4.webp', alt: 'photo 1' },
-        { src: '/images/hero/storyset5.webp', alt: 'photo 2' },
-        { src: '/images/hero/storyset6.webp', alt: 'photo 3' },
-        { src: '/images/hero/storyset7.webp', alt: 'photo 4' },
+        {src: '/images/hero/storyset4.webp', alt: 'photo 1'},
+        {src: '/images/hero/storyset6.webp', alt: 'photo 2'},
+        {src: '/images/hero/storyset5.webp', alt: 'photo 3'},
+        {src: '/images/hero/storyset7.webp', alt: 'photo 4'},
     ],
 
     aboutImages: [
-        { src: '/images/aboutMe/storyset1.webp', alt: 'photo 1' },
-        { src: '/images/aboutMe/storyset2.webp', alt: 'photo 2' },
-        { src: '/images/aboutMe/storyset3.webp', alt: 'photo 3' },
+        {src: '/images/aboutMe/storyset1.webp', alt: 'photo 1'},
+        {src: '/images/aboutMe/storyset2.webp', alt: 'photo 2'},
+        {src: '/images/aboutMe/storyset3.webp', alt: 'photo 3'},
     ],
 
     email: 'emmacodez.dev@gmail.com',
@@ -62,11 +62,13 @@ export const site = {
         {
             title: 'Mojito Cocktail',
             blurb: 'A responsive cocktail website built around the classic mojito.',
-            tags: ['React', 'Tailwind CSS'],
+            tags: ['Tailwind CSS', 'React', 'JavaScript', 'GSAP'],
             image: '/images/projects/mojito-cocktail.webp',
             alt: 'Screenshot of the Mojito Cocktail website',
             liveUrl: 'https://mojitotails.netlify.app',
             codeUrl: '',
+            cursorColor: '#ffffff'
+            // cursorColor: '#0f1218',
         },
         {
             title: 'Mojito Cocktail',
@@ -76,6 +78,7 @@ export const site = {
             alt: 'Screenshot of the Mojito Cocktail website',
             liveUrl: 'https://mojitotails.netlify.app',
             codeUrl: '',
+            cursorColor: '#ffffff'
         },
         {
             title: 'Mojito Cocktail',
@@ -85,6 +88,7 @@ export const site = {
             alt: 'Screenshot of the Mojito Cocktail website',
             liveUrl: 'https://mojitotails.netlify.app',
             codeUrl: '',
+            cursorColor: '#ffffff'
         },
         {
             title: 'Mojito Cocktail',
@@ -94,15 +98,16 @@ export const site = {
             alt: 'Screenshot of the Mojito Cocktail website',
             liveUrl: 'https://mojitotails.netlify.app',
             codeUrl: '',
+            cursorColor: '#ffffff'
         },
     ],
 
     nav: [
-        { id: 'home', label: 'Home' },
-        { id: 'about', label: 'About' },
-        { id: 'stack', label: 'Stack' },
-        { id: 'projects', label: 'Projects' },
-        { id: 'contact', label: 'Contact' },
+        {id: 'home', label: 'Home'},
+        {id: 'about', label: 'About'},
+        {id: 'stack', label: 'Stack'},
+        {id: 'projects', label: 'Projects'},
+        {id: 'contact', label: 'Contact'},
     ],
 }
 
